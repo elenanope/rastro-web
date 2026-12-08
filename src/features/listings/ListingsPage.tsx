@@ -35,7 +35,7 @@ export function ListingsPage() {
 
       <div className="grid">
         {listings.map((listing) => (
-          <ListingCard key={listing.id} listing={listing} />
+          <ListingCard key={listing._id} listing={listing} />
         ))}
       </div>
     </>
