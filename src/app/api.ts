@@ -13,13 +13,13 @@ export const api = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_API_URL }),
   tagTypes: ["Listing", "Offer"],
   endpoints: (builder) => ({
-    // GET /listings?category=Cars&city=Valencia&price:lte=500&_sort=-publishedAt
+    // GET /listings?category=Cars&city=Valencia&maxPrice=500
     getListings: builder.query<ListingSummary[], ListingFilters>({
       query: ({ category, city, maxPrice }) => ({
         url: "/listings",
         // params: RTK Query monta el ?category=...&city=... (y se salta los que son undefined)
-        // price:lte = precio menor o igual. _sort=-publishedAt = del más nuevo al más viejo
-        params: { category, city, "price:lte": maxPrice, _sort: "-publishedAt" },
+        // Mi API ya los devuelve del más nuevo al más viejo
+        params: { category, city, maxPrice },
       }),
       providesTags: ["Listing"],
     }),
@@ -30,12 +30,9 @@ export const api = createApi({
       providesTags: ["Listing"],
     }),
 
-    // GET /offers?listingId=listing-1&_sort=-createdAt (las más nuevas primero)
+    // GET /listings/:id/offers (las ofertas de un anuncio)
     getOffers: builder.query<Offer[], string>({
-      query: (listingId) => ({
-        url: "/offers",
-        params: { listingId, _sort: "-createdAt" },
-      }),
+      query: (listingId) => `/listings/${listingId}/offers`,
       providesTags: ["Offer"],
     }),
 

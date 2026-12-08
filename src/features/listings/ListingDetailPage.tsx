@@ -16,7 +16,7 @@ export function ListingDetailPage() {
 
   if (isLoading) return <Loading text="Cargando anuncio..." />;
 
-  // json-server da 404 si el anuncio no existe
+  // La API da 400 si el id no es válido y 404 si no existe
   if (isError || !listing) {
     return (
       <>
@@ -62,11 +62,11 @@ export function ListingDetailPage() {
           {isSeller ? (
             <SellerPanel listing={listing} />
           ) : listing.status === "AVAILABLE" ? (
-            <OfferForm listingId={listing.id} />
+            <OfferForm listingId={listing._id} />
           ) : (
             <p className="loading">Este anuncio ya no admite ofertas.</p>
           )}
-          <OfferList listingId={listing.id} />
+          <OfferList listingId={listing._id} />
         </aside>
       </div>
     </>

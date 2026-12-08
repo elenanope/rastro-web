@@ -4,6 +4,10 @@ Web de compraventa de segunda mano hecha con React + TypeScript + Vite. Se puede
 
 No hay login: el usuario actual se elige con el desplegable "Soy" de la cabecera.
 
+**Web publicada:** https://rastro-elenanope.netlify.app (conectada con la API de Render: https://api-rastro-elenanope.onrender.com/api)
+
+> La API está en el plan gratis de Render: si lleva un rato sin uso, la primera carga puede tardar hasta un minuto.
+
 Tecnologías: React, React Router, Redux Toolkit + RTK Query, Context, React Hook Form + Zod y CSS Modules.
 
 ## Cómo arrancarla
@@ -12,17 +16,17 @@ Necesitas Node.js 24.
 
 ```bash
 npm install
-cp .env.example .env   # VITE_API_URL=http://localhost:3001
+cp .env.example .env   # VITE_API_URL=http://localhost:3000/api
 ```
 
 Después, en dos terminales:
 
 ```bash
-npm run api   # json-server con los datos de db.json, en http://localhost:3001
-npm run dev   # la web, en http://localhost:5173
+npm run dev   # en api-rastro: la API de Express, en http://localhost:3000 (con MongoDB arrancado)
+npm run dev   # aquí: la web, en http://localhost:5173
 ```
 
-Si `db.json` se llena de pruebas, cópiale encima `db.initial.json`.
+La versión con json-server está en la etiqueta `v1-json-server`: allí `VITE_API_URL=http://localhost:3001` y `npm run api` arranca json-server con `db.json`.
 
 ## Otros comandos
 
