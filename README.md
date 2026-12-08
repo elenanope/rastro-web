@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# Rastro web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web de compraventa de segunda mano hecha con React + TypeScript + Vite. Se pueden buscar anuncios con filtros, ver su ficha, hacer ofertas y publicar anuncios. El vendedor puede cambiar el precio de su anuncio o borrarlo.
 
-Currently, two official plugins are available:
+No hay login: el usuario actual se elige con el desplegable "Soy" de la cabecera.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Tecnologías: React, React Router, Redux Toolkit + RTK Query, Context, React Hook Form + Zod y CSS Modules.
 
-## React Compiler
+## Cómo arrancarla
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Necesitas Node.js 24.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL=http://localhost:3001
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Después, en dos terminales:
+
+```bash
+npm run api   # json-server con los datos de db.json, en http://localhost:3001
+npm run dev   # la web, en http://localhost:5173
+```
+
+Si `db.json` se llena de pruebas, cópiale encima `db.initial.json`.
+
+## Otros comandos
+
+```bash
+npm run lint    # oxlint
+npm run build   # comprueba los tipos y genera dist/
+```
+
+## Páginas
+
+### Listado con filtros (`/?category=Phones&maxPrice=200`)
+
+![Listado con filtros](docs/screenshots/listings-filters.png)
+
+### Ficha como comprador (`/listings/:id`)
+
+![Ficha como comprador](docs/screenshots/detail-buyer.png)
+
+### Ficha como vendedor (`/listings/:id`)
+
+![Ficha como vendedor](docs/screenshots/detail-seller.png)
+
+### Publicar un anuncio (`/listings/new`)
+
+![Publicar un anuncio](docs/screenshots/new-listing.png)
