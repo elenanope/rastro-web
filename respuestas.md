@@ -1,0 +1,2 @@
+## Pregunta 1
+`changeFilter` hace una copia con `new URLSearchParams(searchParams)` en vez de cambiar `searchParams` directamente porque si lo cambiara directamente con `searchParams.set(...)`, sería el mismo objeto, y React no se enteraría del cambio ni volvería a pintar. Además, estaría modificando el estado actual en lugar de describir el siguiente.
